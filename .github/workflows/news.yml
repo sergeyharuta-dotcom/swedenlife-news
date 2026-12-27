@@ -1,0 +1,46 @@
+name: SwedenLife Auto News
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swedenlife-news
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: pip install requests feedparser
+
+      - name: Publish news
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python news.py
+
+      - name: Save publication history
+        run: |
+          if [ -f published.json ]; then
+            git config user.name "SwedenLife Bot"
+            git config user.email "actions@github.com"
+            git add published.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update news history"
+              git push
+            fi
+          fi
