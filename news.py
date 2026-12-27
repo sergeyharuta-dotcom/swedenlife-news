@@ -93,7 +93,7 @@ for entry in feed.entries[:10]:
 
     message = (
         f"🇸🇪 {text}\n\n"
-        f"Источник: Aftonbladet\n{link}"
+        f"Источник: Aftonbladet"
         "\n\n@SwedenLife"
     )
 
