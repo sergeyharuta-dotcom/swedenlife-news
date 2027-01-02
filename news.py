@@ -219,17 +219,7 @@ for category in categories:
         if not text or "SKIP" in text.upper():
             continue
 
-        photo_credit = author or credit or "Wikimedia Commons"
-
-        if credit and credit != author:
-            photo_credit += " / " + credit
-
-        footer = (
-            f"\n\nФото: {photo_credit}"
-            f"\nЛицензия: {license_name} {license_url}"
-            f"\n{file_url}"
-            "\n\n@SwedenLife"
-        )
+        footer = "\n\n@SwedenLife"
 
         available = 1000 - len(footer)
 
